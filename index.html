@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a14">
-  <meta name="description" content="A clear, city-by-city look at today's weather and the next five days.">
-  <title>Skyline — Cairo weather</title>
+  <meta id="pageDescription" name="description" content="الطقس اليومي وتوقعات الأيام الخمسة القادمة لمدن العالم.">
+  <title>Skyline — طقس القاهرة</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -89,7 +89,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: var(--space-12);
       margin-bottom: var(--space-24);
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
     }
 
     .wordmark {
@@ -126,6 +133,50 @@
       box-shadow: 0 0 0 3px rgb(224 166 66 / 15%);
     }
 
+    .language-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .language-picker svg {
+      position: absolute;
+      z-index: 1;
+      inset-inline-start: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--draft-gold);
+      pointer-events: none;
+    }
+
+    .language-picker select {
+      min-width: 108px;
+      min-height: 36px;
+      padding-block: 0;
+      padding-inline: 30px 28px;
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 34%, var(--draft-line));
+      border-radius: 999px;
+      appearance: none;
+      background: var(--input);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .language-picker::after {
+      position: absolute;
+      inset-inline-end: 11px;
+      width: 6px;
+      height: 6px;
+      border-inline-end: 1px solid var(--muted);
+      border-block-end: 1px solid var(--muted);
+      content: "";
+      pointer-events: none;
+      transform: rotate(45deg) translateY(-2px);
+    }
+
+    .language-picker option { background: var(--page); color: var(--ink); }
+
     .search {
       display: flex;
       gap: var(--space-9);
@@ -157,7 +208,7 @@
       flex: 0 0 auto;
       width: 18px;
       height: 18px;
-      margin-right: var(--space-9);
+      margin-inline-end: var(--space-9);
       color: var(--quiet);
     }
 
@@ -471,7 +522,7 @@
       text-align: center;
     }
 
-    .day + .day { border-left: 1px solid color-mix(in srgb, var(--draft-gold) 26%, var(--line)); }
+    .day + .day { border-inline-start: 1px solid color-mix(in srgb, var(--draft-gold) 26%, var(--line)); }
     .day { transition: background-color 180ms ease; }
     .day:hover { background: color-mix(in srgb, var(--draft-gold) 8%, transparent); }
     .day-name { color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -483,7 +534,7 @@
     .day[data-tone="night"] .day-icon { color: var(--weather-night); }
     .day-temp { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .day-temp strong { font-weight: 700; }
-    .day-temp span { margin-left: 3px; color: var(--quiet); }
+    .day-temp span { margin-inline-start: 3px; color: var(--quiet); }
 
     .city-story {
       overflow: hidden;
@@ -572,7 +623,7 @@
       z-index: 3;
     }
 
-    .photo-heading { top: var(--space-15); left: var(--space-18); }
+    .photo-heading { top: var(--space-15); inset-inline-start: var(--space-18); }
     .photo-heading h2 {
       margin: 0;
       font-size: 12px;
@@ -591,7 +642,7 @@
 
     .photo-status {
       top: var(--space-15);
-      right: var(--space-18);
+      inset-inline-end: var(--space-18);
       color: #f1d89e;
       font-size: 9px;
       letter-spacing: .16em;
@@ -635,8 +686,7 @@
         var(--surface);
       background-size: 24px 24px;
       backdrop-filter: blur(14px);
-      direction: rtl;
-      text-align: right;
+      text-align: start;
     }
 
     .note-seal {
@@ -713,6 +763,8 @@
     @media (max-width: 420px) {
       body { padding: var(--space-24) var(--space-15) var(--space-33); }
       .topbar { margin-bottom: var(--space-18); }
+      .topbar-tools { gap: var(--space-9); }
+      .language-picker select { min-width: 98px; }
       .conditions { min-height: 300px; padding: var(--space-21) var(--space-18) var(--space-18); border-radius: 20px; }
       .condition-icon { width: 76px; height: 64px; margin-right: 0; }
       .details { gap: var(--space-9) var(--space-12); }
@@ -789,6 +841,11 @@
         --hero-bottom: rgb(4 9 23 / 97%);
         --hero-ink: #f0f3ff;
       }
+      [dir="rtl"] .conditions-head { direction: ltr; }
+      [dir="rtl"] .conditions-head > div:first-child { direction: rtl; text-align: right; }
+      [dir="rtl"] .reading { direction: ltr; }
+      [dir="rtl"] .condition-copy { direction: rtl; text-align: right; }
+      [dir="rtl"] .search button svg { transform: scaleX(-1); }
       .blueprint-illustration { opacity: .72; }
       .search-field { border-color: color-mix(in srgb, var(--draft-gold) 38%, var(--draft-line)); }
       .forecast { background-color: var(--surface); }
@@ -824,9 +881,23 @@
         </svg>
         <span>Skyline</span>
       </div>
-      <div class="live-indicator" id="liveIndicator" aria-label="Live weather data">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="dataLabel">Live weather</span>
+      <div class="topbar-tools">
+        <div class="live-indicator" id="liveIndicator" aria-label="بيانات الطقس المباشرة">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="dataLabel">طقس مباشر</span>
+        </div>
+        <label class="language-picker">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M2.8 10h14.4M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <select id="languageSelect" aria-label="اللغة">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
       </div>
     </header>
 
@@ -836,10 +907,10 @@
           <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
           <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
         </svg>
-        <input id="cityInput" name="city" type="search" placeholder="Search a city…" aria-label="Search for a city" autocomplete="off" required>
+        <input id="cityInput" name="city" type="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة" autocomplete="off" dir="auto" required>
       </label>
       <button id="searchButton" type="submit">
-        <span>Search</span>
+        <span>بحث</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -908,43 +979,43 @@
         <div id="currentIcon" class="condition-icon" aria-hidden="true"></div>
       </div>
       <div class="reading">
-        <p class="temperature" id="temperature">—<sup>°</sup></p>
+        <p class="temperature" id="temperature" dir="ltr">—<sup>°</sup></p>
         <div class="condition-copy">
-          <div id="conditionText">Loading weather</div>
-          <span id="feelsLike">Feels like —°</span>
+          <div id="conditionText">جارٍ تحميل الطقس</div>
+          <span id="feelsLike">المحسوسة —°</span>
         </div>
       </div>
-      <div class="details" aria-label="Current weather details">
+      <div class="details" aria-label="تفاصيل الطقس الحالي">
         <span class="detail">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 2.4s-5 5.7-5 9.4a5 5 0 1 0 10 0c0-3.7-5-9.4-5-9.4Z" stroke="currentColor" stroke-width="1.5"/>
             <path d="M7.7 12.5c.1 1.3.9 2.1 2.2 2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
-          <span id="humidity">Humidity —%</span>
+          <span id="humidity">الرطوبة —%</span>
         </span>
         <span class="detail">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M2.5 6.3h9.2a2 2 0 1 0-1.9-2.5M2.5 10h13a2 2 0 1 1-1.9 2.5M2.5 13.7h7a2 2 0 1 0-1.9 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span id="wind">Wind — km/h</span>
+          <span id="wind">الرياح — كم/س</span>
         </span>
         <span class="detail">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 2.4s-5 5.7-5 9.4a5 5 0 1 0 10 0c0-3.7-5-9.4-5-9.4Z" stroke="currentColor" stroke-width="1.5"/>
           </svg>
-          <span id="precipitation">Precipitation — mm</span>
+          <span id="precipitation">الهطول — مم</span>
         </span>
       </div>
     </section>
 
     <section aria-labelledby="forecastTitle">
       <div class="section-heading">
-        <h2 id="forecastTitle">The next five days</h2>
+        <h2 id="forecastTitle">توقعات الأيام الخمسة القادمة</h2>
       </div>
       <div class="forecast" id="forecast" aria-label="Five-day weather forecast"></div>
     </section>
 
-    <section class="city-story" aria-label="City image and cultural note">
+    <section class="city-story" id="cityStory" aria-label="صورة المدينة ولمحتها الثقافية">
       <figure class="city-photo" id="cityPhotoFrame" data-state="loading">
         <div class="city-photo-stage">
           <img id="cityPhoto" alt="" loading="eager" decoding="async">
@@ -955,20 +1026,20 @@
               <path d="M24 3v42M3 24h42M9 9l30 30m0-30L9 39" stroke="currentColor" stroke-width=".8"/>
               <path d="m24 13 3 11-3 11-3-11 3-11Z" fill="currentColor"/>
             </svg>
-            <span id="photoPlaceholderText">Finding a view of Cairo…</span>
+            <span id="photoPlaceholderText">جارٍ البحث عن صورة للقاهرة…</span>
           </div>
           <div class="photo-heading">
             <h2 id="cityPhotoTitle">Cairo</h2>
-            <p id="cityPhotoSubtitle">City portrait · Egypt</p>
+            <p id="cityPhotoSubtitle">مشهد من المدينة · مصر</p>
           </div>
-          <span class="photo-status" id="photoStatus">CITY ATLAS</span>
+          <span class="photo-status" id="photoStatus">أطلس المدن</span>
         </div>
         <figcaption class="photo-credit">
           <a id="photoSource" href="#" target="_blank" rel="noreferrer" hidden></a>
           <a id="photoLicense" href="#" target="_blank" rel="noreferrer" hidden></a>
         </figcaption>
       </figure>
-      <article class="city-note" lang="ar" dir="rtl" aria-live="polite">
+      <article class="city-note" id="cityNote" lang="ar" dir="rtl" aria-live="polite">
         <span class="note-seal" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6L12 2.5Z" stroke="currentColor" stroke-width="1"/>
@@ -977,7 +1048,7 @@
         </span>
         <div class="city-note-copy">
           <h3 id="cityNoteHeading">حكاية المدينة</h3>
-          <blockquote id="cityNoteText">لكل مدينة سماؤها القريبة، وحكاية لا تشبه سواها.</blockquote>
+          <blockquote id="cityNoteText" lang="ar" dir="rtl">لكل مدينة سماؤها القريبة، وحكاية لا تشبه سواها.</blockquote>
           <cite id="cityNoteSource"></cite>
           <small id="cityNoteContext" hidden></small>
         </div>
@@ -985,8 +1056,8 @@
     </section>
 
     <footer class="footer">
-      <span id="updatedAt">Weather for Cairo</span>
-      <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Data by Open-Meteo</a>
+      <span id="updatedAt">الطقس في القاهرة</span>
+      <a id="weatherSource" href="https://open-meteo.com/" target="_blank" rel="noreferrer">بيانات الطقس من Open-Meteo</a>
     </footer>
   </main>
 
@@ -1015,45 +1086,284 @@
       ]
     };
 
-    const weatherDescriptions = {
-      0: "Clear sky",
-      1: "Mostly clear",
-      2: "Partly cloudy",
-      3: "Overcast",
-      45: "Foggy",
-      48: "Icy fog",
-      51: "Light drizzle",
-      53: "Drizzle",
-      55: "Heavy drizzle",
-      56: "Freezing drizzle",
-      57: "Freezing drizzle",
-      61: "Light rain",
-      63: "Rain",
-      65: "Heavy rain",
-      66: "Freezing rain",
-      67: "Freezing rain",
-      71: "Light snow",
-      73: "Snow",
-      75: "Heavy snow",
-      77: "Snow grains",
-      80: "Rain showers",
-      81: "Rain showers",
-      82: "Heavy showers",
-      85: "Snow showers",
-      86: "Heavy snow showers",
-      95: "Thunderstorm",
-      96: "Thunderstorm",
-      99: "Thunderstorm"
+    const DATE_LOCALES = { ar: "ar-EG", en: "en", fr: "fr-FR", es: "es-ES" };
+    const WEATHER_KEYS = {
+      0: "clearSky", 1: "mostlyClear", 2: "partlyCloudy", 3: "overcast",
+      45: "foggy", 48: "icyFog", 51: "lightDrizzle", 53: "drizzle", 55: "heavyDrizzle",
+      56: "freezingDrizzle", 57: "freezingDrizzle", 61: "lightRain", 63: "rain",
+      65: "heavyRain", 66: "freezingRain", 67: "freezingRain", 71: "lightSnow",
+      73: "snow", 75: "heavySnow", 77: "snowGrains", 80: "showers", 81: "showers",
+      82: "heavyShowers", 85: "snowShowers", 86: "heavySnowShowers",
+      95: "thunderstorm", 96: "thunderstorm", 99: "thunderstorm"
+    };
+    const MESSAGES = {
+      ar: {
+        language: "اللغة", goldenRatio: "النسبة الذهبية", liveWeather: "طقس مباشر", sampleWeather: "بيانات تجريبية",
+        search: "بحث", searchPlaceholder: "ابحث عن مدينة…", searchAria: "ابحث عن مدينة",
+        loading: "جارٍ التحميل…", findingCity: "جارٍ البحث عن {city}…",
+        noCity: "لم نعثر على مدينة مطابقة. جرّب مدينة قريبة أو أضف اسم الدولة.",
+        searchError: "تعذّر البحث عن المدينة. تحقق من اتصالك وحاول مجددًا.",
+        weatherError: "تعذّر تحميل الطقس. تحقق من اتصالك وحاول مجددًا.",
+        fallbackNotice: "الطقس المباشر غير متاح؛ نعرض توقعات تجريبية للقاهرة.",
+        fallbackConditions: "أحوال تجريبية في {city}", forecastTitle: "توقعات الأيام الخمسة القادمة",
+        forecastAria: "توقعات الطقس للأيام الخمسة القادمة", detailsAria: "تفاصيل الطقس الحالي",
+        cityStoryAria: "صورة المدينة ولمحتها الثقافية", feelsLike: "المحسوسة {value}°",
+        humidity: "الرطوبة {value}٪", wind: "الرياح {value} كم/س",
+        precipitation: "الهطول {value} مم", high: "العظمى {value} درجة",
+        low: "الصغرى {value} درجة", variable: "أحوال متغيرة",
+        clearSky: "سماء صافية", mostlyClear: "صحو غالبًا", partlyCloudy: "غائم جزئيًا",
+        overcast: "غائم", foggy: "ضباب", icyFog: "ضباب متجمد",
+        lightDrizzle: "رذاذ خفيف", drizzle: "رذاذ", heavyDrizzle: "رذاذ كثيف",
+        freezingDrizzle: "رذاذ متجمد", lightRain: "مطر خفيف", rain: "مطر",
+        heavyRain: "مطر غزير", freezingRain: "مطر متجمد", lightSnow: "ثلج خفيف",
+        snow: "ثلج", heavySnow: "ثلوج كثيفة", snowGrains: "حبيبات ثلجية",
+        showers: "زخات مطر", heavyShowers: "زخات غزيرة", snowShowers: "زخات ثلجية",
+        heavySnowShowers: "زخات ثلجية كثيفة", thunderstorm: "عاصفة رعدية",
+        forecastDayAria: "{day}: {condition}، {high}، {low}",
+        cityPortrait: "مشهد من المدينة", cityAtlas: "أطلس المدن",
+        searchingArchive: "جارٍ البحث في الأرشيف", openImage: "عرض الصورة",
+        imageUnavailable: "الصورة غير متاحة", mapOnly: "عرض الخريطة فقط",
+        photoBy: "الصورة: {artist} · ويكيميديا كومنز",
+        contributor: "مساهم في ويكيميديا",         photoAlt: "مشهد لمدينة {city}",
+        photoFinding: "جارٍ البحث عن صورة من {city}…",
+        photoFailure: "تعذّر تحميل صورة للمدينة؛ ما زال مخططها متاحًا.",
+        photoSearchError: "تعذّر العثور على صورة مرخّصة لهذه المدينة.",
+        quranEgypt: "ذكر مصر في القرآن", quranMecca: "صلة قرآنية ببكّة",
+        quranJerusalem: "إشارة إلى المسجد الأقصى", readVerse: "اقرأ الآية",
+        sourceYusuf: "سورة يوسف · الآية ٩٩", sourceImran: "سورة آل عمران · الآية ٩٦",
+        sourceIsra: "سورة الإسراء · الآية ١",
+        contextEgypt: "الآية تذكر مصر، ولا تشير إلى القاهرة تحديدًا.",
+        contextMecca: "تذكر الآية بكّة، وهو الاسم الوارد في القرآن لمكة.",
+        contextJerusalem: "تذكر الآية المسجد الأقصى ولا تسمي القدس صراحة.",
+        originalReflection: "تأمّل من المدينة",
+        originalContext: "تأمّل أصلي مستوحى من صورة {city} وطقسها الحالي.",
+        reflections: {
+          clear: "تحت سماء {city} الصافية، يتّسع الأفق لمن يبطئ خطاه.",
+          cloud: "في غيوم {city}، وضوح الوجهة أهم من صفاء السماء.",
+          rain: "مطر {city} يذكّرنا أن التجدد يبدأ أحيانًا من قطرة صبر.",
+          snow: "في ثلج {city} يهدأ المشهد؛ وفي الهدوء تنمو خطوة جديدة.",
+          storm: "عاصفة {city} لا تدوم؛ الثبات أن تحفظ وجهتك حتى يهدأ الطريق.",
+          night: "ليل {city} يذكّر أن ضوءًا صغيرًا يكفي للخطوة التالية."
+        },
+        weatherFor: "الطقس في {city}", weatherSource: "بيانات الطقس من Open-Meteo",
+        pageTitle: "Skyline — طقس {city}",
+        pageDescription: "الطقس اليومي وتوقعات الأيام الخمسة القادمة لمدن العالم."
+      },
+      en: {
+        language: "Language", goldenRatio: "Golden ratio", liveWeather: "Live weather", sampleWeather: "Sample data",
+        search: "Search", searchPlaceholder: "Search for a city…", searchAria: "Search for a city",
+        loading: "Loading…", findingCity: "Looking up {city}…",
+        noCity: "No matching city found. Try a nearby city or add a country name.",
+        searchError: "City search is unavailable. Check your connection and try again.",
+        weatherError: "Weather could not be loaded. Check your connection and try again.",
+        fallbackNotice: "Live weather is unavailable; showing a sample forecast for Cairo.",
+        fallbackConditions: "Sample conditions for {city}", forecastTitle: "The next five days",
+        forecastAria: "Five-day weather forecast", detailsAria: "Current weather details",
+        cityStoryAria: "City image and cultural note", feelsLike: "Feels like {value}°",
+        humidity: "Humidity {value}%", wind: "Wind {value} km/h",
+        precipitation: "Precipitation {value} mm", high: "High {value} degrees",
+        low: "Low {value} degrees", variable: "Variable conditions",
+        clearSky: "Clear sky", mostlyClear: "Mostly clear", partlyCloudy: "Partly cloudy",
+        overcast: "Overcast", foggy: "Foggy", icyFog: "Icy fog",
+        lightDrizzle: "Light drizzle", drizzle: "Drizzle", heavyDrizzle: "Heavy drizzle",
+        freezingDrizzle: "Freezing drizzle", lightRain: "Light rain", rain: "Rain",
+        heavyRain: "Heavy rain", freezingRain: "Freezing rain", lightSnow: "Light snow",
+        snow: "Snow", heavySnow: "Heavy snow", snowGrains: "Snow grains",
+        showers: "Rain showers", heavyShowers: "Heavy showers", snowShowers: "Snow showers",
+        heavySnowShowers: "Heavy snow showers", thunderstorm: "Thunderstorm",
+        forecastDayAria: "{day}: {condition}, {high}, {low}",
+        cityPortrait: "City portrait", cityAtlas: "CITY ATLAS",
+        searchingArchive: "SEARCHING ARCHIVE", openImage: "OPEN IMAGE",
+        imageUnavailable: "IMAGE UNAVAILABLE", mapOnly: "MAP VIEW ONLY",
+        photoBy: "Photo: {artist} · Wikimedia Commons", contributor: "Wikimedia contributor",
+        photoAlt: "{city} city view", photoFinding: "Finding a view of {city}…",
+        photoFailure: "A city image could not be loaded; its map remains available.",
+        photoSearchError: "No reusable city image was found.",
+        quranEgypt: "Egypt in the Quran", quranMecca: "A Quranic connection to Bakkah",
+        quranJerusalem: "A reference to Al-Aqsa Mosque", readVerse: "Read the verse",
+        sourceYusuf: "Surah Yusuf · verse 99", sourceImran: "Surah Al Imran · verse 96",
+        sourceIsra: "Surah Al-Isra · verse 1",
+        contextEgypt: "The verse names Egypt, not Cairo specifically.",
+        contextMecca: "The verse names Bakkah, the Quranic name associated with Mecca.",
+        contextJerusalem: "The verse names Al-Aqsa Mosque, but does not explicitly name Jerusalem.",
+        originalReflection: "A reflection from the city",
+        originalContext: "An original reflection inspired by {city}'s image and current weather.",
+        reflections: {
+          clear: "Under {city}'s clear sky, the horizon opens to those who slow their pace.",
+          cloud: "Beneath {city}'s clouds, a clear destination matters more than a clear sky.",
+          rain: "{city}'s rain reminds us that renewal can begin with a little patience.",
+          snow: "In {city}'s snow the scene grows quiet; in quiet, a new step can form.",
+          storm: "{city}'s storm will pass; steadiness is keeping your direction until it does.",
+          night: "{city}'s night reminds us a small light is enough for the next step."
+        },
+        weatherFor: "Weather for {city}", weatherSource: "Weather data by Open-Meteo",
+        pageTitle: "Skyline — {city} weather",
+        pageDescription: "Live weather and a five-day forecast for cities around the world."
+      },
+      fr: {
+        language: "Langue", goldenRatio: "Nombre d’or", liveWeather: "Météo en direct", sampleWeather: "Données simulées",
+        search: "Rechercher", searchPlaceholder: "Rechercher une ville…", searchAria: "Rechercher une ville",
+        loading: "Chargement…", findingCity: "Recherche de {city}…",
+        noCity: "Aucune ville correspondante. Essayez une ville voisine ou ajoutez le pays.",
+        searchError: "Recherche indisponible. Vérifiez votre connexion et réessayez.",
+        weatherError: "Météo indisponible. Vérifiez votre connexion et réessayez.",
+        fallbackNotice: "Météo en direct indisponible ; prévisions simulées pour Le Caire.",
+        fallbackConditions: "Conditions simulées à {city}", forecastTitle: "Les cinq prochains jours",
+        forecastAria: "Prévisions météo sur cinq jours", detailsAria: "Conditions météo actuelles",
+        cityStoryAria: "Image de la ville et note culturelle", feelsLike: "Ressenti {value}°",
+        humidity: "Humidité {value} %", wind: "Vent {value} km/h",
+        precipitation: "Précipitations {value} mm", high: "Maximum {value} degrés",
+        low: "Minimum {value} degrés", variable: "Conditions variables",
+        clearSky: "Ciel dégagé", mostlyClear: "Généralement dégagé", partlyCloudy: "Partiellement nuageux",
+        overcast: "Couvert", foggy: "Brouillard", icyFog: "Brouillard givrant",
+        lightDrizzle: "Bruine légère", drizzle: "Bruine", heavyDrizzle: "Bruine forte",
+        freezingDrizzle: "Bruine verglaçante", lightRain: "Pluie légère", rain: "Pluie",
+        heavyRain: "Forte pluie", freezingRain: "Pluie verglaçante", lightSnow: "Neige légère",
+        snow: "Neige", heavySnow: "Forte neige", snowGrains: "Neige en grains",
+        showers: "Averses", heavyShowers: "Fortes averses", snowShowers: "Averses de neige",
+        heavySnowShowers: "Fortes averses de neige", thunderstorm: "Orage",
+        forecastDayAria: "{day} : {condition}, {high}, {low}",
+        cityPortrait: "Portrait de la ville", cityAtlas: "ATLAS DES VILLES",
+        searchingArchive: "RECHERCHE DANS LES ARCHIVES", openImage: "VOIR L’IMAGE",
+        imageUnavailable: "IMAGE INDISPONIBLE", mapOnly: "CARTE UNIQUEMENT",
+        photoBy: "Photo : {artist} · Wikimedia Commons", contributor: "Contributeur Wikimedia",
+        photoAlt: "Vue de la ville de {city}", photoFinding: "Recherche d’une vue de {city}…",
+        photoFailure: "Impossible de charger une image ; la carte de la ville reste disponible.",
+        photoSearchError: "Aucune image réutilisable n’a été trouvée.",
+        quranEgypt: "L’Égypte dans le Coran", quranMecca: "Un lien coranique avec Bakka",
+        quranJerusalem: "Une référence à la mosquée Al-Aqsa", readVerse: "Lire le verset",
+        sourceYusuf: "Sourate Youssouf · verset 99", sourceImran: "Sourate Al-Imran · verset 96",
+        sourceIsra: "Sourate Al-Isra · verset 1",
+        contextEgypt: "Le verset mentionne l’Égypte, pas Le Caire en particulier.",
+        contextMecca: "Le verset mentionne Bakka, le nom coranique associé à La Mecque.",
+        contextJerusalem: "Le verset mentionne la mosquée Al-Aqsa, sans nommer explicitement Jérusalem.",
+        originalReflection: "Une réflexion sur la ville",
+        originalContext: "Réflexion originale inspirée de l’image de {city} et de sa météo actuelle.",
+        reflections: {
+          clear: "Sous le ciel dégagé de {city}, l’horizon s’ouvre à qui ralentit le pas.",
+          cloud: "Sous les nuages de {city}, savoir où l’on va compte plus qu’un ciel sans nuages.",
+          rain: "La pluie de {city} rappelle que le renouveau commence parfois par un peu de patience.",
+          snow: "Sous la neige de {city}, le paysage s’apaise ; le calme fait naître un nouveau pas.",
+          storm: "L’orage de {city} passera ; rester stable, c’est garder son cap d’ici là.",
+          night: "La nuit de {city} rappelle qu’une petite lumière suffit pour avancer."
+        },
+        weatherFor: "Météo à {city}", weatherSource: "Données météo : Open-Meteo",
+        pageTitle: "Skyline — météo à {city}",
+        pageDescription: "Météo en direct et prévisions sur cinq jours pour les villes du monde."
+      },
+      es: {
+        language: "Idioma", goldenRatio: "Proporción áurea", liveWeather: "Tiempo en directo", sampleWeather: "Datos de muestra",
+        search: "Buscar", searchPlaceholder: "Buscar una ciudad…", searchAria: "Buscar una ciudad",
+        loading: "Cargando…", findingCity: "Buscando {city}…",
+        noCity: "No se encontró la ciudad. Prueba con otra cercana o añade el país.",
+        searchError: "La búsqueda no está disponible. Comprueba la conexión e inténtalo de nuevo.",
+        weatherError: "No se pudo cargar el tiempo. Comprueba la conexión e inténtalo de nuevo.",
+        fallbackNotice: "El tiempo en directo no está disponible; se muestra un pronóstico de muestra para El Cairo.",
+        fallbackConditions: "Condiciones de muestra en {city}", forecastTitle: "Los próximos cinco días",
+        forecastAria: "Pronóstico del tiempo para cinco días", detailsAria: "Detalles del tiempo actual",
+        cityStoryAria: "Imagen de la ciudad y nota cultural", feelsLike: "Sensación térmica {value}°",
+        humidity: "Humedad {value} %", wind: "Viento {value} km/h",
+        precipitation: "Precipitación {value} mm", high: "Máxima de {value} grados",
+        low: "Mínima de {value} grados", variable: "Condiciones variables",
+        clearSky: "Cielo despejado", mostlyClear: "Mayormente despejado", partlyCloudy: "Parcialmente nublado",
+        overcast: "Cubierto", foggy: "Niebla", icyFog: "Niebla helada",
+        lightDrizzle: "Llovizna ligera", drizzle: "Llovizna", heavyDrizzle: "Llovizna intensa",
+        freezingDrizzle: "Llovizna helada", lightRain: "Lluvia ligera", rain: "Lluvia",
+        heavyRain: "Lluvia intensa", freezingRain: "Lluvia helada", lightSnow: "Nieve ligera",
+        snow: "Nieve", heavySnow: "Nieve intensa", snowGrains: "Granos de nieve",
+        showers: "Chubascos", heavyShowers: "Chubascos intensos", snowShowers: "Chubascos de nieve",
+        heavySnowShowers: "Chubascos de nieve intensos", thunderstorm: "Tormenta eléctrica",
+        forecastDayAria: "{day}: {condition}, {high}, {low}",
+        cityPortrait: "Retrato de la ciudad", cityAtlas: "ATLAS DE CIUDADES",
+        searchingArchive: "BUSCANDO EN EL ARCHIVO", openImage: "ABRIR IMAGEN",
+        imageUnavailable: "IMAGEN NO DISPONIBLE", mapOnly: "SOLO VISTA DEL MAPA",
+        photoBy: "Foto: {artist} · Wikimedia Commons", contributor: "Colaborador de Wikimedia",
+        photoAlt: "Vista de la ciudad de {city}", photoFinding: "Buscando una vista de {city}…",
+        photoFailure: "No se pudo cargar la imagen; el mapa de la ciudad sigue disponible.",
+        photoSearchError: "No se encontró una imagen reutilizable de esta ciudad.",
+        quranEgypt: "Egipto en el Corán", quranMecca: "Una conexión coránica con Bakkah",
+        quranJerusalem: "Una referencia a la mezquita de Al-Aqsa", readVerse: "Leer la aleya",
+        sourceYusuf: "Sura Yusuf · aleya 99", sourceImran: "Sura Al Imran · aleya 96",
+        sourceIsra: "Sura Al-Isra · aleya 1",
+        contextEgypt: "La aleya menciona Egipto, no El Cairo específicamente.",
+        contextMecca: "La aleya menciona Bakkah, el nombre coránico asociado con La Meca.",
+        contextJerusalem: "La aleya menciona la mezquita de Al-Aqsa, pero no nombra Jerusalén explícitamente.",
+        originalReflection: "Una reflexión de la ciudad",
+        originalContext: "Reflexión original inspirada en la imagen de {city} y su tiempo actual.",
+        reflections: {
+          clear: "Bajo el cielo despejado de {city}, el horizonte se abre a quien camina sin prisa.",
+          cloud: "Bajo las nubes de {city}, importa más saber el rumbo que tener el cielo despejado.",
+          rain: "La lluvia de {city} recuerda que renovarse a veces empieza con paciencia.",
+          snow: "Con la nieve de {city}, el paisaje se aquieta; en la calma nace un nuevo paso.",
+          storm: "La tormenta de {city} pasará; mantenerse firme es conservar el rumbo hasta entonces.",
+          night: "La noche de {city} recuerda que una pequeña luz basta para dar el siguiente paso."
+        },
+        weatherFor: "Tiempo en {city}", weatherSource: "Datos del tiempo: Open-Meteo",
+        pageTitle: "Skyline — tiempo en {city}",
+        pageDescription: "Tiempo en directo y pronóstico de cinco días para ciudades de todo el mundo."
+      }
+    };
+    const PLACE_NAMES = {
+      ar: { cairo: "القاهرة", egypt: "مصر", mecca: "مكة", makkah: "مكة", jerusalem: "القدس", london: "لندن", paris: "باريس", tokyo: "طوكيو", moscow: "موسكو", france: "فرنسا", spain: "إسبانيا", japan: "اليابان", russia: "روسيا", "united kingdom": "المملكة المتحدة", "united states": "الولايات المتحدة", "saudi arabia": "السعودية" },
+      en: { cairo: "Cairo", egypt: "Egypt", mecca: "Mecca", makkah: "Mecca", jerusalem: "Jerusalem", london: "London", paris: "Paris", tokyo: "Tokyo", moscow: "Moscow", france: "France", spain: "Spain", japan: "Japan", russia: "Russia", "united kingdom": "United Kingdom", "united states": "United States", "saudi arabia": "Saudi Arabia" },
+      fr: { cairo: "Le Caire", egypt: "Égypte", mecca: "La Mecque", makkah: "La Mecque", jerusalem: "Jérusalem", london: "Londres", paris: "Paris", tokyo: "Tokyo", moscow: "Moscou", france: "France", spain: "Espagne", japan: "Japon", russia: "Russie", "united kingdom": "Royaume-Uni", "united states": "États-Unis", "saudi arabia": "Arabie saoudite" },
+      es: { cairo: "El Cairo", egypt: "Egipto", mecca: "La Meca", makkah: "La Meca", jerusalem: "Jerusalén", london: "Londres", paris: "París", tokyo: "Tokio", moscow: "Moscú", france: "Francia", spain: "España", japan: "Japón", russia: "Rusia", "united kingdom": "Reino Unido", "united states": "Estados Unidos", "saudi arabia": "Arabia Saudita" }
+    };
+    const PLACE_ALIASES = {
+      cairo: "cairo", "le caire": "cairo", "el cairo": "cairo", "القاهرة": "cairo",
+      egypt: "egypt", "égypte": "egypt", egipto: "egypt", "مصر": "egypt",
+      france: "france", "فرنسا": "france",
+      spain: "spain", espagne: "spain", "españa": "spain", "إسبانيا": "spain", "اسبانيا": "spain",
+      japan: "japan", japon: "japan", "japón": "japan", "اليابان": "japan",
+      russia: "russia", russie: "russia", rusia: "russia", "روسيا": "russia",
+      "united kingdom": "united kingdom", "royaume-uni": "united kingdom", "reino unido": "united kingdom", "المملكة المتحدة": "united kingdom",
+      "united states": "united states", "états-unis": "united states", "estados unidos": "united states", "الولايات المتحدة": "united states",
+      "saudi arabia": "saudi arabia", "arabie saoudite": "saudi arabia", "arabia saudita": "saudi arabia", "السعودية": "saudi arabia",
+      mecca: "mecca", makkah: "makkah", "la mecque": "mecca", "la meca": "mecca", "مكة": "mecca", "مكه": "mecca", "بكة": "mecca",
+      jerusalem: "jerusalem", "jérusalem": "jerusalem", jerusalén: "jerusalem", "القدس": "jerusalem",
+      london: "london", londres: "london", "لندن": "london",
+      paris: "paris", "باريس": "paris", tokyo: "tokyo", "طوكيو": "tokyo", tokio: "tokyo",
+      moscow: "moscow", moscou: "moscow", moscú: "moscow", "موسكو": "moscow"
     };
 
     const $ = (id) => document.getElementById(id);
     const form = $("searchForm");
     const cityInput = $("cityInput");
     const searchButton = $("searchButton");
+    const languageSelect = $("languageSelect");
+    let currentLanguage = "ar";
     let activeRequest = 0;
     let cityStoryKey = "";
     let cityStoryRequest = 0;
     let hasLoadedLiveWeather = false;
+    let isSearchLoading = false;
+    let currentWeatherData = null;
+    let currentWeatherIsSample = false;
+    let noticeKey = "";
+    let noticeValues = {};
+
+    function t(key, values) {
+      const message = MESSAGES[currentLanguage][key] || MESSAGES.en[key] || key;
+      return message.replace(/\{(\w+)\}/g, (_, name) =>
+        values && values[name] !== undefined ? String(values[name]) : ""
+      );
+    }
+
+    function formatNumber(value, options) {
+      return new Intl.NumberFormat(DATE_LOCALES[currentLanguage], options).format(value);
+    }
+
+    function describeWeather(code) {
+      return t(WEATHER_KEYS[code] || "variable");
+    }
+
+    function localizePlace(value) {
+      const original = String(value || "");
+      const alias = original.toLocaleLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(PLACE_ALIASES, alias)) return original;
+      const key = PLACE_ALIASES[alias];
+      return PLACE_NAMES[currentLanguage][key] || original;
+    }
 
     function weatherGroup(code, isDay) {
       if (code >= 95) return "storm";
@@ -1101,56 +1411,57 @@
     }
 
     function culturalNote(place, current) {
-      const location = (place.name + " " + (place.country || "")).toLocaleLowerCase();
-      if (/(cairo|egypt|القاهرة|مصر)/i.test(location)) {
+      const location = (
+        (place.originalName || place.name) + " " + (place.originalCountry || place.country || "")
+      ).toLocaleLowerCase();
+      if (/(cairo|le caire|el cairo|egypt|égypte|egipto|القاهرة|مصر)/i.test(location)) {
         return {
-          heading: "ذكر مصر في القرآن",
+          heading: t("quranEgypt"),
           text: "ادْخُلُوا مِصْرَ إِنْ شَاءَ اللَّهُ آمِنِينَ",
-          reference: "سورة يوسف · الآية ٩٩",
-          context: "الآية تذكر مصر، ولا تشير إلى القاهرة تحديدًا.",
+          reference: t("sourceYusuf"),
+          context: t("contextEgypt"),
           url: "https://quran.com/12/99"
         };
       }
-      if (/(mecca|makkah|مكة|مكه|بكة)/i.test(location)) {
+      if (/(mecca|makkah|la mecque|la meca|مكة|مكه|بكة)/i.test(location)) {
         return {
-          heading: "صلة قرآنية ببكّة",
+          heading: t("quranMecca"),
           text: "إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا وَهُدًى لِلْعَالَمِينَ",
-          reference: "سورة آل عمران · الآية ٩٦",
-          context: "تذكر الآية بكّة، وهو الاسم الوارد في القرآن لمكة.",
+          reference: t("sourceImran"),
+          context: t("contextMecca"),
           url: "https://quran.com/3/96"
         };
       }
-      if (/(jerusalem|al quds|quds|القدس|بيت المقدس)/i.test(location)) {
+      if (/(jerusalem|jérusalem|jerusalén|al quds|quds|القدس|بيت المقدس)/i.test(location)) {
         return {
-          heading: "إشارة إلى المسجد الأقصى",
+          heading: t("quranJerusalem"),
           text: "إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ",
-          reference: "سورة الإسراء · الآية ١",
-          context: "تذكر الآية المسجد الأقصى ولا تسمي القدس صراحة.",
+          reference: t("sourceIsra"),
+          context: t("contextJerusalem"),
           url: "https://quran.com/17/1"
         };
       }
       const tone = current ? weatherGroup(current.weather_code, current.is_day !== 0) : "clear";
-      const reflections = {
-        clear: "تحت سماء " + place.name + " الصافية، يتّسع الأفق لمن يبطئ خطاه.",
-        cloud: "في غيوم " + place.name + "، وضوح الوجهة أهم من صفاء السماء.",
-        rain: "مطر " + place.name + " يذكّرنا أن التجدد يبدأ أحيانًا من قطرة صبر.",
-        snow: "في ثلج " + place.name + " يهدأ المشهد؛ وفي الهدوء تنمو خطوة جديدة.",
-        storm: "عاصفة " + place.name + " لا تدوم؛ الثبات أن تحفظ وجهتك حتى يهدأ الطريق.",
-        night: "ليل " + place.name + " يذكّر أن ضوءًا صغيرًا يكفي للخطوة التالية."
-      };
+      const reflection = MESSAGES[currentLanguage].reflections[tone] ||
+        MESSAGES[currentLanguage].reflections.cloud;
       return {
-        heading: "تأمّل من المدينة",
-        text: reflections[tone] || reflections.cloud,
+        heading: t("originalReflection"),
+        text: reflection.replace(/\{city\}/g, place.name),
         reference: "",
-        context: "تأمّل أصلي مستوحى من صورة " + place.name + " وطقسها الحالي.",
+        context: t("originalContext", { city: place.name }),
         url: ""
       };
     }
 
     function renderCityNote(place, current) {
       const note = culturalNote(place, current);
+      const isQuranic = Boolean(note.url);
+      $("cityNote").lang = currentLanguage;
+      $("cityNote").dir = currentLanguage === "ar" ? "rtl" : "ltr";
       $("cityNoteHeading").textContent = note.heading;
       $("cityNoteText").textContent = note.text;
+      $("cityNoteText").lang = isQuranic || currentLanguage === "ar" ? "ar" : currentLanguage;
+      $("cityNoteText").dir = isQuranic || currentLanguage === "ar" ? "rtl" : "ltr";
       $("cityNoteContext").textContent = note.context;
       $("cityNoteSource").replaceChildren();
       if (note.url) {
@@ -1158,7 +1469,7 @@
         link.href = note.url;
         link.target = "_blank";
         link.rel = "noreferrer";
-        link.textContent = "اقرأ الآية";
+        link.textContent = t("readVerse");
         $("cityNoteSource").append(
           document.createTextNode(note.reference + " · "),
           link
@@ -1219,28 +1530,33 @@
 
       const figure = $("cityPhotoFrame");
       const photo = $("cityPhoto");
-      const artist = image.metadata.Artist ? plainMetadata(image.metadata.Artist.value) : "";
+      const rawArtist = image.metadata.Artist ? plainMetadata(image.metadata.Artist.value) : "";
+      const artist = /^unknown author(?:\s*unknown author)*$/i.test(rawArtist) ? "" : rawArtist;
       const licenseUrl = image.metadata.LicenseUrl
         ? safeHttpsUrl(image.metadata.LicenseUrl.value, ["creativecommons.org"])
         : "";
-      photo.alt = place.name + " city view";
+      photo.alt = t("photoAlt", { city: $("cityPhotoTitle").textContent });
       $("photoSource").href = image.fileUrl;
-      $("photoSource").textContent = "Photo: " + (artist || "Wikimedia contributor") + " · Wikimedia Commons";
+      $("photoSource").dataset.artist = artist;
+      $("photoSource").textContent = t("photoBy", { artist: artist || t("contributor") });
       $("photoSource").hidden = false;
       $("photoLicense").hidden = !licenseUrl;
       if (licenseUrl) {
         $("photoLicense").href = licenseUrl;
         $("photoLicense").textContent = image.license;
+      } else {
+        $("photoLicense").textContent = "";
       }
-      $("photoStatus").textContent = "OPEN IMAGE · " + image.license.toUpperCase();
+      figure.dataset.license = image.license;
+      $("photoStatus").textContent = t("openImage") + " · " + image.license.toUpperCase();
       photo.onload = () => {
         if (requestId === cityStoryRequest) figure.dataset.state = "ready";
       };
       photo.onerror = () => {
         if (requestId !== cityStoryRequest) return;
         figure.dataset.state = "empty";
-        $("photoStatus").textContent = "IMAGE UNAVAILABLE";
-        $("photoPlaceholderText").textContent = "The archive image could not be loaded; the city map remains.";
+        $("photoStatus").textContent = t("imageUnavailable");
+        $("photoPlaceholderText").textContent = t("photoFailure");
       };
       photo.src = image.imageUrl;
     }
@@ -1249,13 +1565,32 @@
       const city = place.name || place.city;
       const normalizedPlace = {
         name: city,
-        country: place.country || ""
+        country: place.country || "",
+        originalName: place.originalName || place.sourceName || city,
+        originalCountry: place.originalCountry || place.sourceCountry || place.country || ""
       };
-      const key = (city + "|" + normalizedPlace.country).toLocaleLowerCase();
+      const key = ((place.sourceName || city) + "|" + (place.sourceCountry || normalizedPlace.country)).toLocaleLowerCase();
       $("cityPhotoTitle").textContent = city;
-      $("cityPhotoSubtitle").textContent = normalizedPlace.country || "City portrait";
+      $("cityPhotoSubtitle").textContent = t("cityPortrait") +
+        (normalizedPlace.country ? " · " + normalizedPlace.country : "");
+      $("cityPhoto").alt = t("photoAlt", { city });
       renderCityNote(normalizedPlace, place.current);
-      if (key === cityStoryKey) return;
+      if (key === cityStoryKey) {
+        const state = $("cityPhotoFrame").dataset.state;
+        if (state === "ready") {
+          const artist = $("photoSource").dataset.artist || t("contributor");
+          $("photoSource").textContent = t("photoBy", { artist });
+          $("photoStatus").textContent = t("openImage") + " · " +
+            ($("cityPhotoFrame").dataset.license || "").toUpperCase();
+        } else if (state === "loading") {
+          $("photoStatus").textContent = t("searchingArchive");
+          $("photoPlaceholderText").textContent = t("photoFinding", { city });
+        } else {
+          $("photoStatus").textContent = t("mapOnly");
+          $("photoPlaceholderText").textContent = t("photoFailure");
+        }
+        return;
+      }
       cityStoryKey = key;
       const requestId = ++cityStoryRequest;
       const figure = $("cityPhotoFrame");
@@ -1265,48 +1600,74 @@
       photo.alt = "";
       $("photoSource").hidden = true;
       $("photoLicense").hidden = true;
-      $("photoStatus").textContent = "SEARCHING ARCHIVE";
-      $("photoPlaceholderText").textContent = "Finding a view of " + city + "…";
-      fetchCityPortrait(normalizedPlace, requestId).catch((error) => {
+      $("photoStatus").textContent = t("searchingArchive");
+      $("photoPlaceholderText").textContent = t("photoFinding", { city });
+      fetchCityPortrait(normalizedPlace, requestId).catch(() => {
         if (requestId !== cityStoryRequest) return;
         figure.dataset.state = "empty";
-        $("photoStatus").textContent = "MAP VIEW ONLY";
-        $("photoPlaceholderText").textContent = error.message + " The blueprint remains available.";
+        $("photoStatus").textContent = t("mapOnly");
+        $("photoPlaceholderText").textContent = t("photoFailure");
       });
     }
 
     function displayWeather(data, isSample) {
+      currentWeatherData = data;
+      currentWeatherIsSample = isSample;
       const current = data.current;
       const isDay = current.is_day !== 0;
       const code = current.weather_code;
-      const cityLine = [data.city, data.region, data.country].filter(Boolean).join(", ");
-      document.title = "Skyline — " + data.city + " weather";
-      updateCityStory({ name: data.city, country: data.country, current });
-      $("locationName").textContent = data.city;
-      $("localDate").textContent = dateFromApi(current.time.slice(0, 10)).toLocaleDateString(undefined, {
+      const city = localizePlace(data.city);
+      const country = localizePlace(data.country);
+      const cityLine = [city, country].filter(Boolean).join(currentLanguage === "ar" ? "، " : ", ");
+      document.title = t("pageTitle", { city });
+      updateCityStory({
+        name: city,
+        country,
+        sourceName: data.city,
+        sourceCountry: data.country,
+        originalName: data.city,
+        originalCountry: data.country,
+        current
+      });
+      $("locationName").textContent = city;
+      $("localDate").textContent = dateFromApi(current.time.slice(0, 10)).toLocaleDateString(DATE_LOCALES[currentLanguage], {
         weekday: "long", month: "long", day: "numeric"
       });
-      $("temperature").innerHTML = Math.round(current.temperature_2m) + "<sup>°</sup>";
-      $("conditionText").textContent = weatherDescriptions[code] || "Variable conditions";
-      $("feelsLike").textContent = "Feels like " + Math.round(current.apparent_temperature) + "°";
-      $("humidity").textContent = "Humidity " + Math.round(current.relative_humidity_2m) + "%";
-      $("wind").textContent = "Wind " + Math.round(current.wind_speed_10m) + " km/h";
-      $("precipitation").textContent = "Precipitation " + Number(current.precipitation).toFixed(1) + " mm";
+      $("temperature").innerHTML = formatNumber(Math.round(current.temperature_2m)) + "<sup>°</sup>";
+      $("conditionText").textContent = describeWeather(code);
+      $("feelsLike").textContent = t("feelsLike", { value: formatNumber(Math.round(current.apparent_temperature)) });
+      $("humidity").textContent = t("humidity", { value: formatNumber(Math.round(current.relative_humidity_2m)) });
+      $("wind").textContent = t("wind", { value: formatNumber(Math.round(current.wind_speed_10m)) });
+      $("precipitation").textContent = t("precipitation", {
+        value: formatNumber(Number(current.precipitation), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      });
       $("currentIcon").innerHTML = iconMarkup(code, isDay);
       $("conditions").dataset.tone = weatherGroup(code, isDay);
       $("liveIndicator").classList.toggle("is-sample", isSample);
-      $("liveIndicator").setAttribute("aria-label", isSample ? "Sample weather data" : "Live weather data");
-      $("dataLabel").textContent = isSample ? "Sample data" : "Live weather";
-      $("updatedAt").textContent = isSample ? "Cairo sample conditions" : "Weather for " + cityLine;
+      $("liveIndicator").setAttribute("aria-label", isSample ? t("sampleWeather") : t("liveWeather"));
+      $("dataLabel").textContent = isSample ? t("sampleWeather") : t("liveWeather");
+      $("updatedAt").textContent = isSample
+        ? t("fallbackConditions", { city: localizePlace(FALLBACK.city) })
+        : t("weatherFor", { city: cityLine });
+      $("forecast").setAttribute("aria-label", t("forecastAria"));
+      $("cityStory").setAttribute("aria-label", t("cityStoryAria"));
 
       const days = data.daily.slice(0, 5);
       $("forecast").innerHTML = days.map((day) => {
-        const label = dateFromApi(day.date).toLocaleDateString(undefined, { weekday: "short" });
-        const description = weatherDescriptions[day.code] || "Variable conditions";
-        return '<article class="day" data-tone="' + weatherGroup(day.code, true) + '" aria-label="' + label + ': ' + description + ', high ' + Math.round(day.high) + ' degrees, low ' + Math.round(day.low) + ' degrees">' +
+        const label = dateFromApi(day.date).toLocaleDateString(DATE_LOCALES[currentLanguage], { weekday: "short" });
+        const description = describeWeather(day.code);
+        const high = formatNumber(Math.round(day.high));
+        const low = formatNumber(Math.round(day.low));
+        const ariaLabel = t("forecastDayAria", {
+          day: label,
+          condition: description,
+          high: t("high", { value: high }),
+          low: t("low", { value: low })
+        });
+        return '<article class="day" data-tone="' + weatherGroup(day.code, true) + '" aria-label="' + ariaLabel + '">' +
           '<span class="day-name">' + label + '</span>' +
           '<span class="day-icon" aria-hidden="true">' + iconMarkup(day.code, true) + '</span>' +
-          '<span class="day-temp"><strong>' + Math.round(day.high) + '°</strong><span>' + Math.round(day.low) + '°</span></span>' +
+          '<span class="day-temp" dir="ltr"><strong>' + high + '°</strong><span>' + low + '°</span></span>' +
           '</article>';
       }).join("");
     }
@@ -1348,26 +1709,61 @@
 
     async function searchCity(query) {
       const response = await fetch(
-        "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&language=en&format=json"
+        "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) +
+        "&count=1&language=" + currentLanguage + "&format=json"
       );
-      if (!response.ok) throw new Error("City search returned " + response.status + ".");
+      if (!response.ok) throw new Error("city-search");
       const result = await response.json();
       if (!result.results || result.results.length === 0) {
-        throw new Error("No matching city found. Try a nearby city or add a country name.");
+        throw new Error("no-city");
       }
       return result.results[0];
     }
 
     function setLoading(loading) {
+      isSearchLoading = loading;
       searchButton.disabled = loading;
-      searchButton.querySelector("span").textContent = loading ? "Loading" : "Search";
+      searchButton.querySelector("span").textContent = loading ? t("loading") : t("search");
       cityInput.setAttribute("aria-busy", String(loading));
     }
 
-    function setNotice(message, kind) {
-      $("notice").textContent = message;
+    function setNotice(key, kind, values) {
+      noticeKey = key || "";
+      noticeValues = values || {};
+      $("notice").textContent = noticeKey ? t(noticeKey, noticeValues) : "";
       $("notice").dataset.kind = kind || "";
     }
+
+    function setLanguage(language) {
+      currentLanguage = Object.prototype.hasOwnProperty.call(MESSAGES, language) ? language : "ar";
+      const direction = currentLanguage === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = direction;
+      languageSelect.value = currentLanguage;
+      languageSelect.setAttribute("aria-label", t("language"));
+      $("searchForm").setAttribute("aria-label", t("searchAria"));
+      cityInput.placeholder = t("searchPlaceholder");
+      cityInput.setAttribute("aria-label", t("searchAria"));
+      $("searchButton").querySelector("span").textContent = isSearchLoading ? t("loading") : t("search");
+      $("forecastTitle").textContent = t("forecastTitle");
+      document.querySelector(".details").setAttribute("aria-label", t("detailsAria"));
+      $("forecast").setAttribute("aria-label", t("forecastAria"));
+      $("cityStory").setAttribute("aria-label", t("cityStoryAria"));
+      $("weatherSource").textContent = t("weatherSource");
+      $("pageDescription").content = t("pageDescription");
+      document.querySelector(".phi-label small").textContent = t("goldenRatio");
+      document.querySelector(".phi-label").setAttribute("aria-label", t("goldenRatio") + ": φ = 1.618");
+      $("cityNoteHeading").textContent = t("originalReflection");
+      $("cityPhotoSubtitle").textContent = t("cityPortrait") + " · " + localizePlace(FALLBACK.country);
+      $("photoStatus").textContent = t("cityAtlas");
+      $("photoPlaceholderText").textContent = t("photoFinding", { city: localizePlace(FALLBACK.city) });
+      $("notice").textContent = noticeKey ? t(noticeKey, noticeValues) : "";
+      document.title = t("pageTitle", { city: localizePlace(FALLBACK.city) });
+      setLoading(isSearchLoading);
+      if (currentWeatherData) displayWeather(currentWeatherData, currentWeatherIsSample);
+    }
+
+    languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
 
     async function loadDefault() {
       const requestId = activeRequest;
@@ -1390,7 +1786,7 @@
           current: FALLBACK.current,
           daily: FALLBACK.daily
         }, true);
-        setNotice("Live weather is unavailable. Showing a Cairo sample instead.", "error");
+        setNotice("fallbackNotice", "error");
       }
     }
 
@@ -1404,9 +1800,11 @@
 
       const requestId = ++activeRequest;
       setLoading(true);
-      setNotice("Finding " + query + "…");
+      setNotice("findingCity", "", { city: query });
+      let errorKey = "searchError";
       try {
         const place = await searchCity(query);
+        errorKey = "weatherError";
         const data = await fetchWeather(place);
         if (requestId !== activeRequest) return;
         displayWeather(data, false);
@@ -1414,17 +1812,18 @@
         setNotice("");
       } catch (error) {
         if (requestId !== activeRequest) return;
-        const message = error.message || "Weather could not be loaded. Please try again.";
+        const messageKey = error.message === "no-city" ? "noCity" : errorKey;
         if (!hasLoadedLiveWeather) {
           await loadDefault();
           if (requestId !== activeRequest) return;
         }
-        setNotice(message, "error");
+        setNotice(messageKey, "error");
       } finally {
         if (requestId === activeRequest) setLoading(false);
       }
     });
 
+    setLanguage("ar");
     displayWeather({
       city: FALLBACK.city,
       country: FALLBACK.country,
