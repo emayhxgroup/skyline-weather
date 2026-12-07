@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b2140">
+  <meta name="theme-color" content="#050a14">
   <meta name="description" content="A clear, city-by-city look at today's weather and the next five days.">
   <title>Skyline — Cairo weather</title>
   <style>
@@ -14,12 +14,12 @@
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       --page: #e7eef4;
-      --surface: #dce7ef;
-      --ink: #17314f;
-      --muted: #4c6682;
-      --quiet: #7189a1;
-      --line: #b7c7d6;
-      --input: #eaf1f6;
+      --surface: #e4e9ef;
+      --ink: #17243b;
+      --muted: #465b77;
+      --quiet: #64758c;
+      --line: #b6c3d2;
+      --input: #f0f2f6;
       --focus: #a77c39;
       --sun: #f4b64d;
       --blue: #4b9ed0;
@@ -28,15 +28,15 @@
       --hero-ink: #173756;
       --accent: #c3964d;
       --accent-soft: #f1e4c9;
-      --draft-line: #315f8a;
-      --draft-gold: #b3894d;
+      --draft-line: #526a87;
+      --draft-gold: #9c7439;
       --weather-clear: #9c722e;
       --weather-cloud: #557b9c;
       --weather-rain: #477db5;
       --weather-snow: #3d899b;
       --weather-storm: #685dba;
       --weather-night: #615f9d;
-      --shadow: 0 18px 45px rgb(18 43 70 / 16%), 0 2px 0 rgb(255 255 255 / 55%) inset;
+      --shadow: 0 18px 45px rgb(18 32 54 / 16%), 0 1px 0 rgb(255 255 255 / 72%) inset;
       --space-3: 3px;
       --space-6: 6px;
       --space-9: 9px;
@@ -58,11 +58,13 @@
       margin: 0;
       padding: var(--space-33) var(--space-18) var(--space-45);
       background:
+        radial-gradient(circle at 24px 31px, rgb(236 205 145 / 28%) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 76px 83px, rgb(255 255 255 / 54%) 0 .8px, transparent 1.6px),
         linear-gradient(rgb(38 80 118 / 5%) 1px, transparent 1px),
         linear-gradient(90deg, rgb(38 80 118 / 5%) 1px, transparent 1px),
         radial-gradient(ellipse at 50% -18%, rgb(117 157 190 / 17%), transparent 48%),
         var(--page);
-      background-size: 30px 30px, 30px 30px, auto, auto;
+      background-size: 139px 157px, 191px 211px, 30px 30px, 30px 30px, auto, auto;
       color: var(--ink);
       font-size: 15px;
       line-height: 1.5;
@@ -138,10 +140,12 @@
       min-width: 0;
       height: 48px;
       padding: 0 var(--space-15);
-      border: 1px solid var(--draft-line);
-      border-radius: 3px;
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 38%, var(--draft-line));
+      border-radius: 999px;
       background: var(--input);
-      transition: border-color 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 8px 24px rgb(4 13 27 / 9%), 0 1px 0 rgb(255 255 255 / 10%) inset;
+      backdrop-filter: blur(16px) saturate(135%);
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
     }
 
     .search-field:focus-within {
@@ -179,16 +183,20 @@
       min-width: 91px;
       padding: 0 15px;
       border: 0;
-      border-radius: 3px;
-      background: var(--draft-gold);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3d996, #d6ad61);
       color: #102644;
       font-size: 13px;
       font-weight: 650;
       cursor: pointer;
-      transition: background 160ms ease, transform 160ms ease;
+      box-shadow: 0 6px 18px rgb(195 150 77 / 22%), 0 1px 0 rgb(255 255 255 / 52%) inset;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
     }
 
-    .search button:hover:not(:disabled) { background: #c9a25f; }
+    .search button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ffe9ae, #e4bf76);
+      box-shadow: 0 8px 24px rgb(195 150 77 / 35%), 0 1px 0 rgb(255 255 255 / 58%) inset;
+    }
     .search button:active:not(:disabled) { transform: scale(.98); }
     .search button:disabled { cursor: wait; opacity: .7; }
     .search button svg { width: 15px; height: 15px; }
@@ -218,11 +226,12 @@
       position: relative;
       min-height: 300px;
       padding: var(--space-24) var(--space-27) var(--space-21);
-      border: 1px solid var(--draft-gold);
-      border-radius: 3px;
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 78%, white);
+      border-radius: 24px;
       background: linear-gradient(145deg, var(--hero-top), var(--hero-bottom));
       color: var(--hero-ink);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), 0 0 28px color-mix(in srgb, var(--draft-gold) 10%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
       isolation: isolate;
       transition: background 320ms ease, border-color 320ms ease;
     }
@@ -246,8 +255,9 @@
       right: 0;
       bottom: 0;
       left: 0;
-      height: 1px;
+      height: 2px;
       background: linear-gradient(90deg, transparent, var(--draft-gold), transparent);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--draft-gold) 62%, transparent);
       content: "";
     }
 
@@ -258,7 +268,8 @@
       width: 100%;
       height: 100%;
       color: var(--draft-line);
-      opacity: .34;
+      opacity: .48;
+      filter: drop-shadow(0 0 9px color-mix(in srgb, var(--draft-gold) 22%, transparent));
       pointer-events: none;
     }
 
@@ -270,9 +281,12 @@
       display: grid;
       gap: var(--space-3);
       padding: var(--space-6) var(--space-9);
-      border: 1px solid var(--draft-gold);
-      background: color-mix(in srgb, var(--hero-bottom) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 75%, transparent);
+      border-radius: 12px 3px 12px 3px;
+      background: color-mix(in srgb, var(--hero-bottom) 88%, transparent);
       color: var(--hero-ink);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 18%), 0 1px 0 rgb(255 255 255 / 12%) inset;
+      backdrop-filter: blur(14px);
       text-align: right;
     }
 
@@ -436,13 +450,15 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       overflow: hidden;
-      border: 1px solid var(--draft-line);
-      border-radius: 3px;
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 44%, var(--draft-line));
+      border-radius: 18px;
       background: var(--surface);
       background-image:
         linear-gradient(rgb(46 89 128 / 5%) 1px, transparent 1px),
         linear-gradient(90deg, rgb(46 89 128 / 5%) 1px, transparent 1px);
       background-size: 24px 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px) saturate(135%);
     }
 
     .day {
@@ -455,7 +471,9 @@
       text-align: center;
     }
 
-    .day + .day { border-left: 1px solid var(--line); }
+    .day + .day { border-left: 1px solid color-mix(in srgb, var(--draft-gold) 26%, var(--line)); }
+    .day { transition: background-color 180ms ease; }
+    .day:hover { background: color-mix(in srgb, var(--draft-gold) 8%, transparent); }
     .day-name { color: var(--muted); font-size: 12px; font-weight: 600; }
     .day-icon { width: 34px; height: 31px; margin: var(--space-9) 0 var(--space-6); color: var(--weather-clear); }
     .day[data-tone="cloud"] .day-icon { color: var(--weather-cloud); }
@@ -470,9 +488,11 @@
     .city-story {
       overflow: hidden;
       margin-top: var(--space-24);
-      border: 1px solid var(--draft-gold);
+      border: 1px solid color-mix(in srgb, var(--draft-gold) 72%, white);
+      border-radius: 22px;
       background: var(--surface);
       box-shadow: var(--shadow);
+      backdrop-filter: blur(16px) saturate(135%);
     }
 
     .city-photo {
@@ -587,7 +607,7 @@
       gap: var(--space-6) var(--space-12);
       min-height: 45px;
       padding: var(--space-9) var(--space-15);
-      border-top: 1px solid var(--draft-gold);
+      border-top: 1px solid color-mix(in srgb, var(--draft-gold) 72%, transparent);
       background: var(--surface);
       color: var(--ink);
       font-size: 12px;
@@ -608,12 +628,13 @@
       align-items: flex-start;
       gap: var(--space-12);
       padding: var(--space-18) var(--space-18) var(--space-21);
-      border-top: 1px solid var(--draft-gold);
+      border-top: 1px solid color-mix(in srgb, var(--draft-gold) 36%, var(--line));
       background:
         linear-gradient(rgb(126 160 194 / 4%) 1px, transparent 1px),
         linear-gradient(90deg, rgb(126 160 194 / 4%) 1px, transparent 1px),
         var(--surface);
       background-size: 24px 24px;
+      backdrop-filter: blur(14px);
       direction: rtl;
       text-align: right;
     }
@@ -692,7 +713,7 @@
     @media (max-width: 420px) {
       body { padding: var(--space-24) var(--space-15) var(--space-33); }
       .topbar { margin-bottom: var(--space-18); }
-      .conditions { min-height: 300px; padding: var(--space-21) var(--space-18) var(--space-18); border-radius: 3px; }
+      .conditions { min-height: 300px; padding: var(--space-21) var(--space-18) var(--space-18); border-radius: 20px; }
       .condition-icon { width: 76px; height: 64px; margin-right: 0; }
       .details { gap: var(--space-9) var(--space-12); }
       .day { min-height: 117px; padding-right: var(--space-3); padding-left: var(--space-3); }
@@ -703,67 +724,74 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --page: #07172c;
-        --surface: #0c2240;
-        --ink: #e7f0fb;
-        --muted: #a9bdd3;
-        --quiet: #829db9;
-        --line: #2d4967;
-        --input: #0d2038;
-        --focus: #e1be73;
-        --draft-line: #85a9ca;
-        --draft-gold: #e0bb70;
-        --weather-clear: #e2b764;
-        --weather-cloud: #a6c4df;
-        --weather-rain: #86b0e5;
-        --weather-snow: #80cad5;
-        --weather-storm: #b0a7eb;
-        --weather-night: #acb7e7;
-        --shadow: 0 18px 45px rgb(0 8 20 / 40%), 0 2px 0 rgb(255 255 255 / 5%) inset;
+        --page: #050a14;
+        --surface: rgb(11 22 39 / 82%);
+        --ink: #f3f0e8;
+        --muted: #c7c0b5;
+        --quiet: #a69e92;
+        --line: rgb(207 215 229 / 18%);
+        --input: rgb(8 19 34 / 78%);
+        --focus: #f0d7a0;
+        --draft-line: #a0b7d3;
+        --draft-gold: #f0d7a0;
+        --weather-clear: #f3cb78;
+        --weather-cloud: #aec8dd;
+        --weather-rain: #91b9ed;
+        --weather-snow: #8bd1da;
+        --weather-storm: #c0b4f1;
+        --weather-night: #bbc5f0;
+        --shadow: 0 22px 55px rgb(0 0 0 / 48%), 0 1px 0 rgb(255 255 255 / 11%) inset;
       }
 
       body {
         background:
-          linear-gradient(rgb(126 160 194 / 5%) 1px, transparent 1px),
-          linear-gradient(90deg, rgb(126 160 194 / 5%) 1px, transparent 1px),
+          radial-gradient(circle at 24px 31px, rgb(244 216 160 / 58%) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 76px 83px, rgb(255 255 255 / 48%) 0 .8px, transparent 1.6px),
+          radial-gradient(circle at 112px 47px, rgb(157 187 224 / 40%) 0 .7px, transparent 1.6px),
+          linear-gradient(rgb(142 165 195 / 5%) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(142 165 195 / 5%) 1px, transparent 1px),
           radial-gradient(ellipse at 50% -18%, rgb(69 112 145 / 16%), transparent 48%),
           var(--page);
-        background-size: 30px 30px, 30px 30px, auto, auto;
+        background-size: 139px 157px, 191px 211px, 263px 239px, 30px 30px, 30px 30px, auto, auto;
       }
 
       .wordmark { color: var(--ink); }
-      .search button { background: #e0bb70; color: #102644; }
-      .search button:hover:not(:disabled) { background: #edcf8e; }
+      .search button { background: linear-gradient(135deg, #f3d996, #d6ad61); color: #102644; }
+      .search button:hover:not(:disabled) { background: linear-gradient(135deg, #ffe9ae, #e4bf76); }
       .conditions {
-        --hero-top: #12355d;
-        --hero-bottom: #0a2140;
-        --hero-ink: #e7f0fb;
+        --hero-top: rgb(19 37 61 / 84%);
+        --hero-bottom: rgb(6 14 27 / 94%);
+        --hero-ink: #f3f0e8;
+        background: linear-gradient(145deg, var(--hero-top), var(--hero-bottom));
       }
       .conditions[data-tone="cloud"] {
-        --hero-top: #183853;
-        --hero-bottom: #10253c;
-        --hero-ink: #edf5fc;
+        --hero-top: rgb(20 49 69 / 86%);
+        --hero-bottom: rgb(7 19 32 / 95%);
+        --hero-ink: #eef5fb;
       }
       .conditions[data-tone="rain"] {
-        --hero-top: #142f59;
-        --hero-bottom: #0a1f3b;
+        --hero-top: rgb(18 39 69 / 86%);
+        --hero-bottom: rgb(5 15 31 / 95%);
         --hero-ink: #edf3ff;
       }
       .conditions[data-tone="snow"] {
-        --hero-top: #153a4a;
-        --hero-bottom: #0c2937;
+        --hero-top: rgb(17 48 59 / 86%);
+        --hero-bottom: rgb(6 22 31 / 95%);
         --hero-ink: #effbff;
       }
       .conditions[data-tone="storm"] {
-        --hero-top: #282950;
-        --hero-bottom: #171d3c;
+        --hero-top: rgb(36 34 66 / 88%);
+        --hero-bottom: rgb(12 14 31 / 96%);
         --hero-ink: #f2f0ff;
       }
       .conditions[data-tone="night"] {
-        --hero-top: #101d3c;
-        --hero-bottom: #08142e;
+        --hero-top: rgb(14 25 51 / 90%);
+        --hero-bottom: rgb(4 9 23 / 97%);
         --hero-ink: #f0f3ff;
       }
+      .blueprint-illustration { opacity: .72; }
+      .search-field { border-color: color-mix(in srgb, var(--draft-gold) 38%, var(--draft-line)); }
+      .forecast { background-color: var(--surface); }
       .notice[data-kind="error"] { color: #f0a197; }
       :focus-visible { outline-color: #8bc7f1; }
     }
@@ -780,11 +808,11 @@
 </head>
 <body>
   <!--
-    THESIS: Read the weather as a living city blueprint, not a generic dashboard.
-    OWN-WORLD: Deep survey blues, brass-gold geometry, fine grid lines, celestial arcs, and imagined architectural elevations.
-    STORY: Find a city, decode the conditions, then follow the next five days across a compact field map.
-    FIRST VIEWPORT: Search leads into a broad blueprint plate; the current reading overlays its city silhouette, followed by a five-day ledger.
-    FORM: Operable weather instrument with an architectural-celestial map as its visual grammar.
+    THESIS: Read each forecast inside a luminous observatory, where weather and the golden spiral share one instrument.
+    OWN-WORLD: Midnight glass, warm-gold seams, starfield grain, brass geometry, and fine architectural survey marks.
+    STORY: Find a city, read its live sky, then trace the next five days and its place-linked story.
+    FIRST VIEWPORT: A compact centered instrument pairs the city reading with a radiant Fibonacci spiral; the five-day forecast follows as a glass ledger.
+    FORM: A tactile celestial weather instrument, framed like a precision glass panel rather than a dashboard.
   -->
   <main class="app">
     <header class="topbar">
